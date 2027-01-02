@@ -1,0 +1,840 @@
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VPN Meridian — Global Free VPN Server Index</title>
+    <meta name="description" content="Real-time index of free VPN servers worldwide. Browse, filter, and download OpenVPN configs. Updated every 6 hours with GeoIP enrichment.">
+    <meta name="keywords" content="VPN, free VPN, OpenVPN, VPN server list, VPN Gate, proxy, mihomo, GeoIP, global VPN">
+    <meta name="author" content="VPN Meridian">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://6kmfi6hp.github.io/vpn-meridian/">
+    <meta property="og:site_name" content="VPN Meridian">
+    <meta property="og:title" content="VPN Meridian — Global Free VPN Server Index">
+    <meta property="og:description" content="Real-time index of free VPN servers worldwide. Browse, filter, and download OpenVPN configs. Updated every 6 hours.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://6kmfi6hp.github.io/vpn-meridian/">
+    <meta property="og:image" content="https://6kmfi6hp.github.io/vpn-meridian/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="VPN Meridian — Global Free VPN Server Index">
+    <meta name="twitter:description" content="Real-time index of free VPN servers worldwide. Browse, filter, and download OpenVPN configs.">
+    <meta name="twitter:image" content="https://6kmfi6hp.github.io/vpn-meridian/og-image.png">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2317211d'/%3E%3Cpath d='M18 20h28v8c0 11-5.7 17.7-14 21-8.3-3.3-14-10-14-21z' fill='%230f766e'/%3E%3Cpath d='M26 31h12v5H26z' fill='white'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2317211d'/%3E%3Cpath d='M18 20h28v8c0 11-5.7 17.7-14 21-8.3-3.3-14-10-14-21z' fill='%230f766e'/%3E%3Cpath d='M26 31h12v5H26z' fill='white'/%3E%3C/svg%3E">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "VPN Meridian",
+        "url": "https://6kmfi6hp.github.io/vpn-meridian/",
+        "description": "Real-time index of free VPN servers worldwide. Browse, filter, and download OpenVPN configs.",
+        "dateModified": "2027-01-02T13:18:35Z",
+        "publisher": {
+            "@type": "Organization",
+            "name": "VPN Meridian"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "Global Free VPN Server Index",
+        "description": "A regularly updated dataset of free VPN servers worldwide, including IP addresses, countries, speeds, and OpenVPN configurations.",
+        "url": "https://6kmfi6hp.github.io/vpn-meridian/json/data.json",
+        "dateModified": "2027-01-02T13:18:35Z",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "keywords": ["VPN", "free VPN", "OpenVPN", "server list", "proxy"],
+        "distribution": [
+            {
+                "@type": "DataDownload",
+                "name": "Server data (JSON)",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://6kmfi6hp.github.io/vpn-meridian/json/data.json"
+            },
+            {
+                "@type": "DataDownload",
+                "name": "Server data with GeoIP (JSON)",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://6kmfi6hp.github.io/vpn-meridian/json/data.maxmind.json"
+            }
+        ]
+    }
+    </script>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f6f7f2;
+            --panel: #ffffff;
+            --ink: #17211d;
+            --muted: #5e6a64;
+            --line: #d9ded7;
+            --teal: #0f766e;
+            --teal-dark: #115e59;
+            --amber: #b45309;
+            --red: #b91c1c;
+            --blue: #2563eb;
+            --shadow: 0 18px 45px rgba(31, 41, 35, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            background:
+                linear-gradient(135deg, rgba(15, 118, 110, 0.10), transparent 32%),
+                linear-gradient(315deg, rgba(180, 83, 9, 0.10), transparent 34%),
+                var(--bg);
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.5;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .shell {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 40px;
+            height: 40px;
+            place-items: center;
+            border-radius: 8px;
+            background: #17211d;
+            color: #fff;
+            font-weight: 800;
+            letter-spacing: 0;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: clamp(1.15rem, 2.5vw, 1.7rem);
+            line-height: 1.1;
+            letter-spacing: 0;
+        }
+
+        .brand p {
+            margin: 2px 0 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .nav a,
+        .button {
+            display: inline-flex;
+            min-height: 38px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.78);
+            color: var(--ink);
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .button.primary {
+            border-color: var(--teal);
+            background: var(--teal);
+            color: #fff;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+            gap: 24px;
+            align-items: stretch;
+            padding: 30px 0 22px;
+        }
+
+        .hero-copy {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 280px;
+        }
+
+        .eyebrow {
+            margin: 0 0 14px;
+            color: var(--teal-dark);
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .hero h2 {
+            max-width: 760px;
+            margin: 0;
+            font-size: clamp(2.2rem, 7vw, 5.2rem);
+            line-height: 0.98;
+            letter-spacing: 0;
+        }
+
+        .hero-copy p {
+            max-width: 720px;
+            margin: 18px 0 0;
+            color: var(--muted);
+            font-size: clamp(1rem, 2vw, 1.18rem);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .signal-panel {
+            position: relative;
+            overflow: hidden;
+            min-height: 320px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #10231f;
+            box-shadow: var(--shadow);
+        }
+
+        .signal-panel::before {
+            position: absolute;
+            inset: 0;
+            content: "";
+            background:
+                linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 34px 34px;
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.35));
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.35));
+        }
+
+        .signal-panel::after {
+            position: absolute;
+            inset: 16px;
+            content: "";
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 8px;
+        }
+
+        .signal-list {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            gap: 10px;
+            padding: 22px;
+        }
+
+        .signal-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 14px;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 12px;
+            color: #fff;
+        }
+
+        .signal-row span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .signal-row strong {
+            color: #d9f99d;
+            white-space: nowrap;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            padding: 18px 0 26px;
+        }
+
+        .metric {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.82);
+            padding: 18px;
+        }
+
+        .metric dt {
+            margin: 0 0 8px;
+            color: var(--muted);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .metric dd {
+            margin: 0;
+            font-size: clamp(1.6rem, 4vw, 2.5rem);
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 280px minmax(0, 1fr);
+            gap: 18px;
+            padding-bottom: 36px;
+        }
+
+        .filters,
+        .table-panel {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 28px rgba(31, 41, 35, 0.08);
+        }
+
+        .filters {
+            align-self: start;
+            padding: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--muted);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        input,
+        select {
+            width: 100%;
+            min-height: 42px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #fff;
+            color: var(--ink);
+            padding: 8px 10px;
+            font: inherit;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .status-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-top: 1px solid var(--line);
+            margin-top: 14px;
+            padding-top: 14px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .table-panel {
+            overflow: hidden;
+        }
+
+        .table-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            border-bottom: 1px solid var(--line);
+            padding: 16px 18px;
+        }
+
+        .table-heading h3 {
+            margin: 0;
+            font-size: 1.05rem;
+            letter-spacing: 0;
+        }
+
+        .table-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 760px;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid var(--line);
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #f1f4ef;
+            color: var(--muted);
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        td {
+            font-size: 0.92rem;
+        }
+
+        tbody tr:hover {
+            background: #fbfcf8;
+        }
+
+        .host {
+            max-width: 240px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-weight: 700;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+            border-radius: 999px;
+            background: #e7f6f3;
+            color: var(--teal-dark);
+            padding: 2px 9px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .tag.missing {
+            background: #fff7ed;
+            color: var(--amber);
+        }
+
+        .download {
+            color: var(--blue);
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .empty {
+            padding: 36px 18px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 22px 0 34px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            .topbar,
+            .hero,
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                display: grid;
+                align-items: start;
+            }
+
+            .nav {
+                justify-content: flex-start;
+            }
+
+            .metrics {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 560px) {
+            .shell {
+                width: min(100% - 20px, 1180px);
+            }
+
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h2 {
+                font-size: 2.45rem;
+            }
+
+            .table-heading {
+                display: block;
+            }
+
+            .table-heading p {
+                margin-top: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="shell topbar">
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">VM</div>
+            <div>
+                <h1>VPN Meridian</h1>
+                <p>Global free VPN server index</p>
+            </div>
+        </div>
+        <nav class="nav" aria-label="Generated output">
+            <a href="json/data.json">JSON</a>
+            <a href="json/changes.json">Changes</a>
+            <a href="mihomo_openvpn.yaml">Mihomo</a>
+            <a href="README.md">README</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="shell hero" aria-labelledby="page-title">
+            <div class="hero-copy">
+                <p class="eyebrow">Last generated 2027-01-02T13:18:35Z</p>
+                <h2 id="page-title">Free VPN servers worldwide, updated every 6 hours.</h2>
+                <p>Browse the live server snapshot, filter by country or speed, and download OpenVPN configs directly.</p>
+                <div class="hero-actions">
+                    <a class="button primary" href="json/data.json">Open data.json</a>
+                    <a class="button" href="configs/">Browse configs</a>
+                </div>
+            </div>
+            <aside class="signal-panel" aria-label="Fastest server preview">
+                <div class="signal-list" id="signal-list">
+                                        <div class="signal-row"><span>JP / vpn349006794</span><strong>5617.69 Mbps</strong></div>
+                    <div class="signal-row"><span>JP / vpn608698995</span><strong>3823.80 Mbps</strong></div>
+                    <div class="signal-row"><span>JP / vpn879987807</span><strong>3768.90 Mbps</strong></div>
+                    <div class="signal-row"><span>JP / vpn360937973</span><strong>2432.29 Mbps</strong></div>
+                    <div class="signal-row"><span>JP / vpn737279530</span><strong>2406.55 Mbps</strong></div>
+                    <div class="signal-row"><span>JP / vpn774927062</span><strong>2322.75 Mbps</strong></div>
+                    <div class="signal-row"><span>JP / vpn156719580</span><strong>2258.53 Mbps</strong></div>
+                    <div class="signal-row"><span>JP / vpn393802235</span><strong>2128.29 Mbps</strong></div>
+
+                </div>
+            </aside>
+        </section>
+
+        <dl class="shell metrics">
+            <div class="metric">
+                <dt>Published</dt>
+                <dd id="metric-published">927</dd>
+            </div>
+            <div class="metric">
+                <dt>Active</dt>
+                <dd id="metric-active">96</dd>
+            </div>
+            <div class="metric">
+                <dt>Countries</dt>
+                <dd id="metric-countries">11</dd>
+            </div>
+            <div class="metric">
+                <dt>API Calls</dt>
+                <dd id="metric-requests">200</dd>
+            </div>
+        </dl>
+
+        <section class="shell workspace" aria-label="Server browser">
+            <form class="filters" id="filters">
+                <div class="field">
+                    <label for="query">Search</label>
+                    <input id="query" type="search" placeholder="Host, IP, or country">
+                </div>
+                <div class="field">
+                    <label for="country">Country</label>
+                    <select id="country">
+                        <option value="">All countries</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="sort">Sort</label>
+                    <select id="sort">
+                        <option value="speed">Speed, high to low</option>
+                        <option value="ping">Ping, low to high</option>
+                        <option value="country">Country</option>
+                        <option value="host">Hostname</option>
+                    </select>
+                </div>
+                <div class="status-row">
+                    <span id="updated-at">2027-01-02T13:18:35Z</span>
+                    <button class="button" type="reset">Reset</button>
+                </div>
+            </form>
+
+            <section class="table-panel">
+                <div class="table-heading">
+                    <div>
+                        <h3>Published Servers</h3>
+                        <p id="result-count">927 servers loaded</p>
+                    </div>
+                    <a class="button" href="json/data.maxmind.json">MaxMind JSON</a>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hostname</th>
+                                <th>IP</th>
+                                <th>Country</th>
+                                <th>Ping</th>
+                                <th>Speed</th>
+                                <th>Status</th>
+                                <th>Config</th>
+                            </tr>
+                        </thead>
+                        <tbody id="server-rows"></tbody>
+                    </table>
+                    <div class="empty" id="empty-state" hidden>No matching servers.</div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="shell">
+        GitHub Actions publishes this directory to the gh-pages branch. Configure the repository Pages source to serve from gh-pages / root.
+    </footer>
+
+    <script>var __initialState = {"servers":[{"id":"vpn349006794-ac844d0b4d","hostname":"vpn349006794","ip":"115.37.176.83","ping":"6","speed":"5617692058","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn608698995-21311b4ab3","hostname":"vpn608698995","ip":"219.28.199.191","ping":"4","speed":"3823799518","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn879987807-5e762f9e07","hostname":"vpn879987807","ip":"59.138.79.222","ping":"1","speed":"3768900308","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn360937973-aaac45c5c5","hostname":"vpn360937973","ip":"218.112.39.161","ping":"6","speed":"2432287376","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn737279530-6acd8f7dcf","hostname":"vpn737279530","ip":"221.71.160.174","ping":"5","speed":"2406553665","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn774927062-03788b7a24","hostname":"vpn774927062","ip":"118.105.225.45","ping":"5","speed":"2322752397","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn156719580-b365249f47","hostname":"vpn156719580","ip":"220.48.60.132","ping":"6","speed":"2258529537","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn393802235-fb15d35910","hostname":"vpn393802235","ip":"115.38.98.42","ping":"4","speed":"2128292388","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn945893058-8279bebfb6","hostname":"vpn945893058","ip":"59.138.139.69","ping":"2","speed":"1775873446","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"public-vpn-142-782f2f6b89","hostname":"public-vpn-142","ip":"219.100.37.114","ping":"9","speed":"1580515505","countrylong":"Japan","countryshort":"JP","status":"active"},{"id":"public-vpn-182-ba67348e23","hostname":"public-vpn-182","ip":"219.100.37.177","ping":"12","speed":"1400107711","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"public-vpn-0-b436c4c9f0","hostname":"public-vpn-0","ip":"219.100.37.18","ping":"12","speed":"1295876804","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"public-vpn-108-ec8c3af4bb","hostname":"public-vpn-108","ip":"219.100.37.98","ping":"10","speed":"1126411837","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"public-vpn-95-7187599a39","hostname":"public-vpn-95","ip":"219.100.37.97","ping":"19","speed":"995391630","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn971457718-233a1b89dd","hostname":"vpn971457718","ip":"124.219.150.206","ping":"2","speed":"977185902","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn281089294-5d61f23542","hostname":"vpn281089294","ip":"118.240.63.106","ping":"3","speed":"976339108","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn458682530-b96cb46e44","hostname":"vpn458682530","ip":"223.132.213.9","ping":"1","speed":"975738740","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn356607128-5f11cd2c0e","hostname":"vpn356607128","ip":"180.198.151.58","ping":"6","speed":"974282619","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn792829319-dd75a29695","hostname":"vpn792829319","ip":"219.104.137.60","ping":"2","speed":"974216554","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn278558762-d4d9aa7a9c","hostname":"vpn278558762","ip":"223.134.156.41","ping":"2","speed":"973567572","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn766925795-3ac88f5a16","hostname":"vpn766925795","ip":"126.206.131.173","ping":"6","speed":"971212179","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn394617287-d7ae56c30e","hostname":"vpn394617287","ip":"219.54.117.134","ping":"6","speed":"965825217","countrylong":"Japan","countryshort":"JP","status":"active"},{"id":"vpn805562199-584414ba89","hostname":"vpn805562199","ip":"219.104.130.116","ping":"16","speed":"964730592","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn251445827-a73272b10f","hostname":"vpn251445827","ip":"118.105.84.229","ping":"4","speed":"960083243","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn102042272-2b775142db","hostname":"vpn102042272","ip":"14.132.78.48","ping":"8","speed":"959999697","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn138545915-aabc9bbbf7","hostname":"vpn138545915","ip":"152.165.40.199","ping":"1","speed":"958127872","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn484821627-55397da881","hostname":"vpn484821627","ip":"39.111.179.36","ping":"2","speed":"957725884","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn690984602-ecc4a07ce5","hostname":"vpn690984602","ip":"163.58.201.94","ping":"3","speed":"957275108","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn313136357-a246018343","hostname":"vpn313136357","ip":"118.156.137.250","ping":"3","speed":"956492075","countrylong":"Japan","countryshort":"JP","status":"active"},{"id":"vpn204703865-52de31739e","hostname":"vpn204703865","ip":"42.124.66.60","ping":"12","speed":"955459124","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn989314839-d4170a3bb7","hostname":"vpn989314839","ip":"211.10.52.110","ping":"2","speed":"950939934","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn194022339-834021f3a6","hostname":"vpn194022339","ip":"126.65.183.27","ping":"3","speed":"948322355","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn482888807-b31b6e2820","hostname":"vpn482888807","ip":"223.132.1.215","ping":"2","speed":"945675697","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn952850702-3bffeb9b7a","hostname":"vpn952850702","ip":"115.36.168.86","ping":"7","speed":"944632790","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn234399952-bb25739787","hostname":"vpn234399952","ip":"193.114.25.177","ping":"7","speed":"938912718","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn743905499-6105f8ba78","hostname":"vpn743905499","ip":"117.55.102.58","ping":"5","speed":"935538771","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn702077810-3e356f3f62","hostname":"vpn702077810","ip":"218.112.80.95","ping":"5","speed":"934767992","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn336873355-36cfb445a1","hostname":"vpn336873355","ip":"39.110.8.90","ping":"-","speed":"930797241","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn239083808-b1cd31e5c8","hostname":"vpn239083808","ip":"221.44.231.159","ping":"5","speed":"917355750","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn110472687-24c08f400d","hostname":"vpn110472687","ip":"36.12.228.153","ping":"2","speed":"914960027","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn336310301-6ca14e398e","hostname":"vpn336310301","ip":"133.32.173.168","ping":"4","speed":"901082430","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn579347997-ab058a20e1","hostname":"vpn579347997","ip":"118.240.129.23","ping":"3","speed":"899880587","countrylong":"Japan","countryshort":"JP","status":"active"},{"id":"vpn667538421-f26f79d801","hostname":"vpn667538421","ip":"133.32.165.145","ping":"4","speed":"898915443","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn566548255-a4e39e1ac3","hostname":"vpn566548255","ip":"36.13.48.195","ping":"2","speed":"898756593","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn587100072-8bf9958ace","hostname":"vpn587100072","ip":"118.104.35.99","ping":"5","speed":"897330355","countrylong":"Japan","countryshort":"JP","status":"active"},{"id":"vpn325144557-5ada6fb816","hostname":"vpn325144557","ip":"118.105.135.126","ping":"8","speed":"894865441","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn385114327-67c107e66f","hostname":"vpn385114327","ip":"121.3.173.85","ping":"2","speed":"894273134","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn592956396-880050aab0","hostname":"vpn592956396","ip":"92.202.36.233","ping":"3","speed":"892108912","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn635253067-1417294dfc","hostname":"vpn635253067","ip":"180.147.199.45","ping":"4","speed":"890757856","countrylong":"Japan","countryshort":"JP","status":"missing"},{"id":"vpn255867577-a142c0d127","hostname":"vpn255867577","ip":"222.9.166.120","ping":"6","speed":"884350682","countrylong":"Japan","countryshort":"JP","status":"active"}],"countries":{"id":"Indonesia","in":"India","jp":"Japan","kr":"Korea Republic of","lv":"Latvia","ph":"Philippines","ro":"Romania","se":"Sweden","th":"Thailand","us":"United States","vn":"Viet Nam"},"generatedAt":"2027-01-02T13:18:35Z","statistics":{"publishedServers":927,"activeServers":96,"totalCountries":11,"totalRequests":200}};</script>
+    <script>
+        (function () {
+            var state = __initialState;
+            var elements = {};
+
+            function number(value) {
+                var parsed = Number(value || 0);
+                return Number.isFinite(parsed) ? parsed : 0;
+            }
+
+            function formatSpeed(value) {
+                return (number(value) / 1000000).toFixed(2) + ' Mbps';
+            }
+
+            function text(value) {
+                return value == null || value === '' ? 'N/A' : String(value);
+            }
+
+            function clear(node) {
+                while (node.firstChild) {
+                    node.removeChild(node.firstChild);
+                }
+            }
+
+            function addCell(row, value, className) {
+                var cell = document.createElement('td');
+                if (className) {
+                    cell.className = className;
+                }
+                cell.textContent = text(value);
+                row.appendChild(cell);
+                return cell;
+            }
+
+            function renderCountries() {
+                var current = elements.country.value;
+                var codes = Object.keys(state.countries || {}).sort();
+                clear(elements.country);
+                var allOption = document.createElement('option');
+                allOption.value = '';
+                allOption.textContent = 'All countries';
+                elements.country.appendChild(allOption);
+                codes.forEach(function (code) {
+                    var option = document.createElement('option');
+                    option.value = code;
+                    option.textContent = state.countries[code] + ' (' + code.toUpperCase() + ')';
+                    elements.country.appendChild(option);
+                });
+                elements.country.value = current;
+            }
+
+            function getFilteredServers() {
+                var query = elements.query.value.trim().toLowerCase();
+                var country = elements.country.value.toLowerCase();
+                var sort = elements.sort.value;
+                var servers = state.servers.filter(function (server) {
+                    var serverCountry = String(server.countryshort || '').toLowerCase();
+                    var haystack = [
+                        server.hostname,
+                        server.ip,
+                        server.countryshort,
+                        server.countrylong,
+                        server.status
+                    ].join(' ').toLowerCase();
+                    return (!country || serverCountry === country) && (!query || haystack.indexOf(query) !== -1);
+                });
+
+                servers.sort(function (left, right) {
+                    if (sort === 'ping') {
+                        return number(left.ping) - number(right.ping);
+                    }
+                    if (sort === 'country') {
+                        return String(left.countryshort || '').localeCompare(String(right.countryshort || '')) ||
+                            String(left.hostname || '').localeCompare(String(right.hostname || ''));
+                    }
+                    if (sort === 'host') {
+                        return String(left.hostname || '').localeCompare(String(right.hostname || ''));
+                    }
+                    return number(right.speed) - number(left.speed);
+                });
+
+                return servers;
+            }
+
+            function renderRows() {
+                var servers = getFilteredServers();
+                var visible = servers.slice(0, 300);
+                clear(elements.rows);
+                visible.forEach(function (server) {
+                    var row = document.createElement('tr');
+                    addCell(row, server.hostname || server.id, 'host');
+                    addCell(row, server.ip);
+                    addCell(row, server.countrylong || server.countryshort);
+                    addCell(row, server.ping ? server.ping + ' ms' : 'N/A');
+                    addCell(row, formatSpeed(server.speed));
+                    var statusCell = document.createElement('td');
+                    var tag = document.createElement('span');
+                    tag.className = 'tag ' + String(server.status || 'active').toLowerCase();
+                    tag.textContent = text(server.status || 'active');
+                    statusCell.appendChild(tag);
+                    row.appendChild(statusCell);
+                    var linkCell = document.createElement('td');
+                    var link = document.createElement('a');
+                    link.className = 'download';
+                    link.href = server.configPath || '#';
+                    link.textContent = 'Download';
+                    linkCell.appendChild(link);
+                    row.appendChild(linkCell);
+                    elements.rows.appendChild(row);
+                });
+                elements.empty.hidden = servers.length !== 0;
+                elements.resultCount.textContent = servers.length + ' matching servers' + (servers.length > visible.length ? ', first ' + visible.length + ' shown' : '');
+            }
+
+            function renderMetrics() {
+                elements.published.textContent = state.statistics.publishedServers || state.servers.length;
+                elements.active.textContent = state.statistics.activeServers || state.servers.filter(function (server) {
+                    return server.status === 'active';
+                }).length;
+                elements.countriesMetric.textContent = state.statistics.totalCountries || Object.keys(state.countries || {}).length;
+                elements.requests.textContent = state.statistics.totalRequests || 0;
+                elements.updatedAt.textContent = state.generatedAt;
+            }
+
+            function renderSignals() {
+                var fastest = state.servers.slice().sort(function (left, right) {
+                    return number(right.speed) - number(left.speed);
+                }).slice(0, 8);
+                clear(elements.signals);
+                fastest.forEach(function (server) {
+                    var row = document.createElement('div');
+                    row.className = 'signal-row';
+                    var name = document.createElement('span');
+                    name.textContent = text(server.countryshort) + ' / ' + text(server.hostname || server.ip || server.id);
+                    var speed = document.createElement('strong');
+                    speed.textContent = formatSpeed(server.speed);
+                    row.appendChild(name);
+                    row.appendChild(speed);
+                    elements.signals.appendChild(row);
+                });
+            }
+
+            function render() {
+                renderCountries();
+                renderMetrics();
+                renderSignals();
+                renderRows();
+            }
+
+            function loadData() {
+                fetch('json/data.json', { cache: 'no-store' })
+                    .then(function (response) {
+                        if (!response.ok) {
+                            throw new Error('Unable to load data.json');
+                        }
+                        return response.json();
+                    })
+                    .then(function (payload) {
+                        var data = payload.data || {};
+                        state.servers = Array.isArray(data.servers) ? data.servers : state.servers;
+                        state.countries = data.countries || state.countries;
+                        state.generatedAt = payload.generatedAtIso || state.generatedAt;
+                        state.statistics = payload.statistics || state.statistics;
+                        render();
+                    })
+                    .catch(function () {
+                        render();
+                    });
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                elements.query = document.getElementById('query');
+                elements.country = document.getElementById('country');
+                elements.sort = document.getElementById('sort');
+                elements.rows = document.getElementById('server-rows');
+                elements.empty = document.getElementById('empty-state');
+                elements.resultCount = document.getElementById('result-count');
+                elements.published = document.getElementById('metric-published');
+                elements.active = document.getElementById('metric-active');
+                elements.countriesMetric = document.getElementById('metric-countries');
+                elements.requests = document.getElementById('metric-requests');
+                elements.updatedAt = document.getElementById('updated-at');
+                elements.signals = document.getElementById('signal-list');
+
+                elements.query.addEventListener('input', renderRows);
+                elements.country.addEventListener('change', renderRows);
+                elements.sort.addEventListener('change', renderRows);
+                document.getElementById('filters').addEventListener('reset', function () {
+                    window.setTimeout(renderRows, 0);
+                });
+
+                render();
+                loadData();
+            });
+        }());
+    </script>
+</body>
+</html>
+
